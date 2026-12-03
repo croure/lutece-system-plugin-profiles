@@ -364,6 +364,11 @@ public class ViewsJspBean extends PluginAdminPageJspBean
         String strViewKey = request.getParameter( ProfilesConstants.PARAMETER_VIEW_KEY );
         View view = _viewsService.findByPrimaryKey( strViewKey, getPlugin( ) );
 
+        if ( view == null )
+        {
+            return getManageViews( request );
+        }
+
         String strPermission = ViewsResourceIdService.PERMISSION_MODIFY_VIEW;
         boolean bPermission = RBACService.isAuthorized( View.RESOURCE_TYPE, strViewKey, strPermission, (User) getUser( ) );
         String strBaseUrl = AppPathService.getBaseUrl( request ) + JSP_URL_MODIFY_VIEW;
@@ -444,6 +449,11 @@ public class ViewsJspBean extends PluginAdminPageJspBean
         // VIEW
         String strViewKey = request.getParameter( ProfilesConstants.PARAMETER_VIEW_KEY );
         View view = _viewsService.findByPrimaryKey( strViewKey, getPlugin( ) );
+
+        if ( view == null )
+        {
+            return getManageViews( request );
+        }
 
         // ASSIGNED PROFILES
         List<Profile> listAssignedProfiles = new ArrayList<>( );
@@ -540,7 +550,7 @@ public class ViewsJspBean extends PluginAdminPageJspBean
         setItemNavigator( ProfilesConstants.PARAMETER_ASSIGN_PROFILE, view, url );
 
         // PAGINATOR
-        url.addParameter( ProfilesConstants.PARAMETER_PROFILE_KEY, view.getKey( ) );
+        url.addParameter( ProfilesConstants.PARAMETER_VIEW_KEY, view.getKey( ) );
 
         LocalizedPaginator<Profile> paginator = new LocalizedPaginator<>( listFilteredProfiles, _nItemsPerPage, url.getUrl( ),
                 AbstractPaginator.PARAMETER_PAGE_INDEX, _strCurrentPageIndex, getLocale( ) );
@@ -678,6 +688,11 @@ public class ViewsJspBean extends PluginAdminPageJspBean
     {
         String strViewKey = request.getParameter( ProfilesConstants.PARAMETER_VIEW_KEY );
         View view = _viewsService.findByPrimaryKey( strViewKey, getPlugin( ) );
+
+        if ( view == null )
+        {
+            return getManageViews( request );
+        }
 
         Map<String, Object> model = new HashMap<>( );
 

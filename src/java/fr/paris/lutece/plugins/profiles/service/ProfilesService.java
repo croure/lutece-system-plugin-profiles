@@ -158,17 +158,21 @@ public class ProfilesService implements IProfilesService
     {
         AdminUser user = AdminUserHome.findByPrimaryKey( nIdUser );
 
-        // Remove User Fields
+        // Remove User Fields, unless the attribute of the plugin has been removed in the back office
         List<IAttribute> listAttributes = _attributeService.getPluginAttributesWithoutFields( ProfilesPlugin.PLUGIN_NAME, locale );
-        IAttribute attribute = listAttributes.get( 0 );
-        List<AdminUserField> listUserFields = AdminUserFieldHome.selectUserFieldsByIdUserIdAttribute( user.getUserId( ), attribute.getIdAttribute( ) );
 
-        // only the value of the profile left: the values of the other profiles are the selection read by the user screens
-        for ( AdminUserField userField : listUserFields )
+        if ( !listAttributes.isEmpty( ) )
         {
-            if ( StringUtils.equals( userField.getValue( ), strProfileKey ) )
+            IAttribute attribute = listAttributes.get( 0 );
+            List<AdminUserField> listUserFields = AdminUserFieldHome.selectUserFieldsByIdUserIdAttribute( user.getUserId( ), attribute.getIdAttribute( ) );
+
+            // only the value of the profile left: the values of the other profiles are the selection read by the user screens
+            for ( AdminUserField userField : listUserFields )
             {
-                AdminUserFieldHome.remove( userField );
+                if ( StringUtils.equals( userField.getValue( ), strProfileKey ) )
+                {
+                    AdminUserFieldHome.remove( userField );
+                }
             }
         }
 
@@ -228,14 +232,18 @@ public class ProfilesService implements IProfilesService
         {
             ProfileHome.create( profile, plugin );
 
-            // Create user field
+            // Create user field, unless the attribute of the plugin has been removed in the back office
             List<IAttribute> listAttributes = _attributeService.getPluginAttributesWithoutFields( ProfilesPlugin.PLUGIN_NAME, locale );
-            AttributeField attributeField = new AttributeField( );
-            attributeField.setTitle( profile.getKey( ) );
-            attributeField.setValue( profile.getDescription( ) );
-            attributeField.setDefaultValue( false );
-            attributeField.setAttribute( listAttributes.get( 0 ) );
-            _attributeFieldService.createAttributeField( attributeField );
+
+            if ( !listAttributes.isEmpty( ) )
+            {
+                AttributeField attributeField = new AttributeField( );
+                attributeField.setTitle( profile.getKey( ) );
+                attributeField.setValue( profile.getDescription( ) );
+                attributeField.setDefaultValue( false );
+                attributeField.setAttribute( listAttributes.get( 0 ) );
+                _attributeFieldService.createAttributeField( attributeField );
+            }
         }
 
         return profile;
