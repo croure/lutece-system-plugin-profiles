@@ -400,6 +400,11 @@ public class ProfilesJspBean extends PluginAdminPageJspBean
         String strProfileKey = request.getParameter( ProfilesConstants.PARAMETER_PROFILE_KEY );
         Profile profile = _profilesService.findByPrimaryKey( strProfileKey, getPlugin( ) );
 
+        if ( profile == null )
+        {
+            return getManageProfiles( request );
+        }
+
         String strPermission = ProfilesResourceIdService.PERMISSION_MODIFY_PROFILE;
         boolean bPermission = RBACService.isAuthorized( Profile.RESOURCE_TYPE, strProfileKey, strPermission, (User) getUser( ) );
         String strBaseUrl = AppPathService.getBaseUrl( request ) + JSP_URL_MODIFY_PROFILE;
@@ -478,6 +483,11 @@ public class ProfilesJspBean extends PluginAdminPageJspBean
         // PROFILE
         String strProfileKey = request.getParameter( ProfilesConstants.PARAMETER_PROFILE_KEY );
         Profile profile = _profilesService.findByPrimaryKey( strProfileKey, getPlugin( ) );
+
+        if ( profile == null )
+        {
+            return getManageProfiles( request );
+        }
 
         // ASSIGNED RIGHTS
         List<Right> listAssignedRights = new ArrayList<>( );
@@ -695,6 +705,11 @@ public class ProfilesJspBean extends PluginAdminPageJspBean
         // PROFILE
         String strProfileKey = request.getParameter( ProfilesConstants.PARAMETER_PROFILE_KEY );
         Profile profile = _profilesService.findByPrimaryKey( strProfileKey, getPlugin( ) );
+
+        if ( profile == null )
+        {
+            return getManageProfiles( request );
+        }
 
         // ASSIGNED WORKGROUPS
         List<AdminWorkgroup> listAssignedWorkgroups = new ArrayList<>( );
@@ -960,6 +975,11 @@ public class ProfilesJspBean extends PluginAdminPageJspBean
         String strProfileKey = request.getParameter( ProfilesConstants.PARAMETER_PROFILE_KEY );
         Profile profile = _profilesService.findByPrimaryKey( strProfileKey, getPlugin( ) );
 
+        if ( profile == null )
+        {
+            return getManageProfiles( request );
+        }
+
         // ASSIGNED ROLES
         List<RBACRole> listAssignedRoles = new ArrayList<>( );
 
@@ -1185,6 +1205,11 @@ public class ProfilesJspBean extends PluginAdminPageJspBean
         // PROFILE
         String strProfileKey = request.getParameter( ProfilesConstants.PARAMETER_PROFILE_KEY );
         Profile profile = _profilesService.findByPrimaryKey( strProfileKey, getPlugin( ) );
+
+        if ( profile == null )
+        {
+            return getManageProfiles( request );
+        }
 
         // ASSIGNED USERS
         List<AdminUser> listAssignedUsers = new ArrayList<>( );
@@ -1434,6 +1459,11 @@ public class ProfilesJspBean extends PluginAdminPageJspBean
         // PROFILE
         String strProfileKey = request.getParameter( ProfilesConstants.PARAMETER_PROFILE_KEY );
         Profile profile = _profilesService.findByPrimaryKey( strProfileKey, getPlugin( ) );
+
+        if ( profile == null )
+        {
+            return getManageProfiles( request );
+        }
 
         // ASSIGNED VIEW
         View assignedView = _profilesService.getViewForProfile( strProfileKey, getPlugin( ) );

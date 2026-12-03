@@ -33,11 +33,13 @@
  */
 package fr.paris.lutece.plugins.profiles.web;
 
+import java.util.LinkedHashMap;
 import jakarta.enterprise.inject.spi.CDI;
 import fr.paris.lutece.plugins.profiles.utils.constants.ProfilesConstants;
 import fr.paris.lutece.portal.service.security.SecurityTokenService;
 import fr.paris.lutece.portal.service.security.ISecurityTokenService;
 import java.util.Map;
+import java.util.function.Function;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -152,5 +154,37 @@ public class ProfilesJspBeanTest extends LuteceTestCase
         // The key read in the request is not written in the URL: it is unknown
         assertTrue( AdminMessageService.getMessage( request ).getBackUrl( ).endsWith( "jsp/admin/plugins/profiles/ManageProfiles.jsp" ),
                 AdminMessageService.getMessage( request ).getBackUrl( ) );
+    }
+
+    @Test
+    public void testScreensOfAnUnknownProfileShowTheProfileList( ) throws AccessDeniedException
+    {
+        Map<String, Function<MockHttpServletRequest, String>> mapScreens = new LinkedHashMap<>( );
+        mapScreens.put( "getModifyProfile", _bean::getModifyProfile );
+        mapScreens.put( "getAssignRightsProfile", _bean::getAssignRightsProfile );
+        mapScreens.put( "getAssignWorkgroupsProfile", _bean::getAssignWorkgroupsProfile );
+        mapScreens.put( "getAssignRolesProfile", _bean::getAssignRolesProfile );
+        mapScreens.put( "getAssignUsersProfile", _bean::getAssignUsersProfile );
+        mapScreens.put( "getAssignViewProfile", _bean::getAssignViewProfile );
+
+        for ( Map.Entry<String, Function<MockHttpServletRequest, String>> screen : mapScreens.entrySet( ) )
+        {
+            // without key, then with a key no profile answers
+            for ( String strKey : new String [ ] {
+                    null, "junit_unknown_profile"
+            } )
+            {
+                MockHttpServletRequest request = getUserRequest( );
+
+                if ( strKey != null )
+                {
+                    request.setParameter( "profile_key", strKey );
+                }
+
+                String strHtml = screen.getValue( ).apply( request );
+
+                assertTrue( strHtml.contains( "jsp/admin/plugins/profiles/CreateProfile.jsp" ), screen.getKey( ) + " with key " + strKey );
+            }
+        }
     }
 }
