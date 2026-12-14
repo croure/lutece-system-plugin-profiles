@@ -2,7 +2,7 @@
     <!-- Plugin Informations --> 
     <name>profiles</name>
     <class>fr.paris.lutece.plugins.profiles.service.ProfilesPlugin</class>
-    <version>5.1.0-SNAPSHOT</version>
+    <version>5.1.0-beta-01</version>
     <description>profiles.plugin.description</description>
     <documentation/>
     <installation/>
